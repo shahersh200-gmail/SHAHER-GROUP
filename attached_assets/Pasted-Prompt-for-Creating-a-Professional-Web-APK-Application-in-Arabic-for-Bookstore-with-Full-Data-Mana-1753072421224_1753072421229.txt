@@ -1,0 +1,263 @@
+Prompt for Creating a Professional Web & APK Application in Arabic for Bookstore with Full Data Management
+
+App Name: Roeia Publishing and Distribution
+
+Logo: To be placed in the header on all pages and remain fixed when scrolling
+
+App Language: Fully in Arabic — Interface Right to Left (RTL)
+
+Platforms Required: Mobile APK + Web Application
+
+Must be connected to a professional database to store and manage all data
+
+
+
+---
+
+1️⃣ User Registration & Authentication System:
+
+Registration Fields (All Required):
+
+Full Name (must be exactly three words only)
+
+Mobile Number (only valid Egyptian mobile numbers accepted)
+
+Password (exactly 6 digits only)
+
+Confirm Password
+
+Address
+
+
+Login: Mobile number + password with authentication against stored data
+
+All user data saved securely in the database
+
+
+
+---
+
+2️⃣ Required Main Pages:
+
+🏠 Home Page:
+
+Fixed header includes:
+
+Logo
+
+App Name
+
+Page Links: (Home - Categories - Knowledge Club - Draws & Prizes - About Us - Cart Icon)
+
+
+Book Display Cards showing:
+
+Book Cover Image
+
+Book Title
+
+Price in Egyptian Pounds
+
+Year of Publication
+
+Author Name
+
+Availability Status (based on real stock in the database)
+
+Add to Cart Button
+
+
+Upon purchasing, the purchased quantity is deducted directly from the database stock
+
+Scrolling News Ticker (Left to Right):
+
+Orange background
+
+White text
+
+Used for promotions, discounts, and club offers
+
+
+Fixed Button at Bottom: Subscribe to Knowledge Club
+
+Stylish Social Media Contact Icons at the bottom:
+
+WhatsApp (Number: 01270439417)
+
+Telegram (Same number)
+
+Facebook (https://www.facebook.com/roeia.est)
+
+Icons only — No text — Redirect directly to chat
+
+
+
+
+---
+
+🛒 Shopping Cart:
+
+Auto-fills user’s saved data
+
+Payment Method Selection:
+
+Vodafone Cash
+
+Instructions: Transfer to 01026217597, keep the receipt, upload it here
+
+
+InstaPay
+
+Instructions: Transfer to 01270439417, keep the receipt, upload it here
+
+
+
+After upload, show a 3-second message:
+
+> Thank you for shopping with Roeia Publishing and Distribution. We will contact you within 24 hours to complete your order and ship the books.
+
+
+
+
+
+---
+
+📚 Categories:
+
+List of book categories with the count of books in each
+
+Clicking on a book opens a detailed page with:
+
+Book Details
+
+Availability
+
+Add to Cart Button
+
+
+
+
+---
+
+🎁 Draws & Prizes Page:
+
+Display of previous winners with:
+
+Winner’s Name
+
+Mobile Number
+
+Winner Code
+
+Referrer Code
+
+
+Available Prizes:
+
+Monthly Draw for EGP 5000
+
+Draw for a Fully Paid Umrah Trip
+
+20% Discount on all books for club members
+
+
+Note in the News Ticker: Next draw on 15/9/2025 – Prize: EGP 5000
+
+
+
+---
+
+🏆 Knowledge Club Page:
+
+Full terms and conditions listed
+
+Subscription fee: EGP 100 for 2 years
+
+Payment and receipt upload same as book purchases
+
+Optional Referrer Code field
+
+After payment, display 3-second message:
+
+> Congratulations! You have successfully subscribed to the Knowledge Club. Your request will be reviewed, and we will contact you within 24 hours.
+
+
+
+Each member receives a unique code displayed in their account (ROEIA + 4 random digits)
+
+Must pre-generate 1000 unique codes stored securely in the database with authentication
+
+"Increase Your Winning Chances" Button:
+
+Allows buying extra draw entries — EGP 100 per entry
+
+Same payment and confirmation system
+
+Display a thank-you message showing the purchased entries count
+
+Entries are added to the user’s account, not creating a new account
+
+
+When a referrer reaches 5 referred members, show a celebratory message:
+
+> Congratulations! 5 new members have joined using your referral. You have earned a EGP 100 reward. Please contact admin to claim it.
+
+
+
+
+
+---
+
+👤 User Account Page:
+
+Displays registered user data
+
+My Orders Button: Opens user’s purchase history
+
+Knowledge Club Button: Requests club access code for verification
+
+Displays:
+
+Membership status
+
+Expiration date
+
+Total draw entries owned
+
+Number of referred members with their names and codes
+
+
+
+
+---
+
+3️⃣ Admin & Data Review:
+
+All registrations, purchases, and club subscriptions must be automatically sent to the admin in an easy, efficient, and actionable way
+
+No fake or dummy data — System starts with real user registrations and purchases only
+
+
+
+---
+
+4️⃣ Knowledge Club Codes Summary:
+
+Total of 1000 unique codes
+
+Format: ROEIA + 4 random digits
+
+Auto-generated upon first subscription
+
+Codes are saved in the database and shown on the user’s account page
+
+Authentication is required when using the code
+
+
+
+---
+
+
+
+
+
