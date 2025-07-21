@@ -20,7 +20,7 @@ export const users = pgTable("users", {
   id: serial("id").primaryKey(),
   fullName: varchar("full_name", { length: 255 }).notNull(),
   phoneNumber: varchar("phone_number", { length: 15 }).notNull().unique(),
-  password: varchar("password", { length: 6 }).notNull(),
+  password: varchar("password", { length: 255 }).notNull(),
   address: text("address").notNull(),
   createdAt: timestamp("created_at").defaultNow(),
   updatedAt: timestamp("updated_at").defaultNow(),

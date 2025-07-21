@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
@@ -57,6 +57,9 @@ export default function CartModal({
           <DialogTitle className="text-2xl font-bold text-secondary">
             سلة التسوق
           </DialogTitle>
+          <DialogDescription>
+            مراجعة وإتمام عملية الشراء
+          </DialogDescription>
         </DialogHeader>
 
         <div className="space-y-6">
