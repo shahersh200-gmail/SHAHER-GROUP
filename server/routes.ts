@@ -179,7 +179,16 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Orders routes
   app.post("/api/orders", requireAuth, upload.single('receipt'), async (req, res) => {
     try {
-      const { items, paymentMethod } = req.body;
+      const { paymentMethod } = req.body;
+      let items;
+      
+      // Parse items from FormData
+      try {
+        items = JSON.parse(req.body.items);
+      } catch (error) {
+        return res.status(400).json({ message: "خطأ في تنسيق البيانات" });
+      }
+
       const userId = req.session.userId!;
 
       if (!items || !Array.isArray(items) || items.length === 0) {
