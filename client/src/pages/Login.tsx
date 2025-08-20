@@ -10,6 +10,7 @@ import { useToast } from "@/hooks/use-toast";
 import { apiRequest } from "@/lib/queryClient";
 import { validateEgyptianPhone, isValidFullName } from "@/lib/utils";
 import { LogIn, UserPlus } from "lucide-react";
+import { useLocation } from "wouter";
 
 export default function Login() {
   const [loginData, setLoginData] = useState({
@@ -28,17 +29,25 @@ export default function Login() {
   const { toast } = useToast();
   const queryClient = useQueryClient();
 
+  const [location, setLocation] = useLocation();
+
   const loginMutation = useMutation({
     mutationFn: async (data: typeof loginData) => {
       const response = await apiRequest("POST", "/api/login", data);
       return response.json();
     },
-    onSuccess: () => {
+    onSuccess: async (data: any) => {
       toast({
         title: "تم تسجيل الدخول بنجاح",
         description: "مرحباً بك مرة أخرى",
       });
-      queryClient.invalidateQueries({ queryKey: ["/api/user"] });
+      // Refresh both user and admin queries so UI picks up admin state immediately
+      await Promise.all([
+        queryClient.invalidateQueries({ queryKey: ["/api/user"] }),
+        queryClient.invalidateQueries({ queryKey: ["/api/admin/me"] }),
+      ]);
+      // لا تقم بتحويل الأدمن تلقائياً - ادخله للتطبيق الرئيسي وسيستخدم زر لوحة الإدارة للدخول
+      setLocation("/");
     },
     onError: (error: Error) => {
       toast({
@@ -51,13 +60,15 @@ export default function Login() {
 
   const registerMutation = useMutation({
     mutationFn: async (data: typeof registerData) => {
-      const response = await apiRequest("POST", "/api/register", data);
+      // Eliminar confirmPassword antes de enviar los datos
+      const { confirmPassword, ...registerDataToSend } = data;
+      const response = await apiRequest("POST", "/api/register", registerDataToSend);
       return response.json();
     },
     onSuccess: () => {
       toast({
         title: "تم التسجيل بنجاح",
-        description: "مرحباً بك في روائع للنشر والتوزيع",
+        description: "مرحباً بكم في مؤسسة رؤية للطباعة والنشر والتوزيع",
       });
       queryClient.invalidateQueries({ queryKey: ["/api/user"] });
     },

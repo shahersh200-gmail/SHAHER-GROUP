@@ -26,6 +26,18 @@ export const users = pgTable("users", {
   updatedAt: timestamp("updated_at").defaultNow(),
 });
 
+// Admins table
+export const admins = pgTable("admins", {
+  id: serial("id").primaryKey(),
+  phoneNumber: varchar("phone_number", { length: 15 }).notNull().unique(),
+  password: varchar("password", { length: 255 }).notNull(),
+  name: varchar("name", { length: 255 }).notNull(),
+  role: varchar("role", { length: 50 }).default("admin"), // admin, super_admin
+  isActive: boolean("is_active").default(true),
+  lastLogin: timestamp("last_login"),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
 // Book categories
 export const categories = pgTable("categories", {
   id: serial("id").primaryKey(),
@@ -88,6 +100,19 @@ export const orderItems = pgTable("order_items", {
   price: decimal("price", { precision: 10, scale: 2 }).notNull(),
 });
 
+// Draw entries purchases (separate from membership)
+export const drawEntriesPurchases = pgTable("draw_entries_purchases", {
+  id: serial("id").primaryKey(),
+  userId: integer("user_id").references(() => users.id).notNull(),
+  clubMembershipId: integer("club_membership_id").references(() => clubMemberships.id).notNull(),
+  entriesCount: integer("entries_count").notNull(),
+  totalAmount: decimal("total_amount", { precision: 10, scale: 2 }).notNull(),
+  paymentMethod: varchar("payment_method", { length: 50 }).notNull(), // 'vodafone' or 'instapay'
+  paymentReceiptUrl: varchar("payment_receipt_url", { length: 500 }).notNull(),
+  status: varchar("status", { length: 50 }).default("pending"), // pending, confirmed
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
 // Draw winners
 export const drawWinners = pgTable("draw_winners", {
   id: serial("id").primaryKey(),
@@ -105,6 +130,7 @@ export const usersRelations = relations(users, ({ many }) => ({
   orders: many(orders),
   clubMemberships: many(clubMemberships),
   drawWinners: many(drawWinners),
+  drawEntriesPurchases: many(drawEntriesPurchases),
 }));
 
 export const categoriesRelations = relations(categories, ({ many }) => ({
@@ -130,7 +156,7 @@ export const clubCodesRelations = relations(clubCodes, ({ many }) => ({
   }),
 }));
 
-export const clubMembershipsRelations = relations(clubMemberships, ({ one }) => ({
+export const clubMembershipsRelations = relations(clubMemberships, ({ one, many }) => ({
   user: one(users, {
     fields: [clubMemberships.userId],
     references: [users.id],
@@ -144,6 +170,7 @@ export const clubMembershipsRelations = relations(clubMemberships, ({ one }) => 
     references: [clubCodes.id],
     relationName: "referrerMemberships",
   }),
+  drawEntriesPurchases: many(drawEntriesPurchases),
 }));
 
 export const ordersRelations = relations(orders, ({ one, many }) => ({
@@ -162,6 +189,17 @@ export const orderItemsRelations = relations(orderItems, ({ one }) => ({
   book: one(books, {
     fields: [orderItems.bookId],
     references: [books.id],
+  }),
+}));
+
+export const drawEntriesPurchasesRelations = relations(drawEntriesPurchases, ({ one }) => ({
+  user: one(users, {
+    fields: [drawEntriesPurchases.userId],
+    references: [users.id],
+  }),
+  clubMembership: one(clubMemberships, {
+    fields: [drawEntriesPurchases.clubMembershipId],
+    references: [clubMemberships.id],
   }),
 }));
 
@@ -185,6 +223,9 @@ export const drawWinnersRelations = relations(drawWinners, ({ one }) => ({
 export type User = typeof users.$inferSelect;
 export type InsertUser = typeof users.$inferInsert;
 
+export type Admin = typeof admins.$inferSelect;
+export type InsertAdmin = typeof admins.$inferInsert;
+
 export type Category = typeof categories.$inferSelect;
 export type InsertCategory = typeof categories.$inferInsert;
 
@@ -202,6 +243,9 @@ export type InsertOrder = typeof orders.$inferInsert;
 
 export type OrderItem = typeof orderItems.$inferSelect;
 export type InsertOrderItem = typeof orderItems.$inferInsert;
+
+export type DrawEntriesPurchase = typeof drawEntriesPurchases.$inferSelect;
+export type InsertDrawEntriesPurchase = typeof drawEntriesPurchases.$inferInsert;
 
 export type DrawWinner = typeof drawWinners.$inferSelect;
 export type InsertDrawWinner = typeof drawWinners.$inferInsert;
@@ -231,6 +275,17 @@ export const insertClubMembershipSchema = createInsertSchema(clubMemberships).om
   createdAt: true 
 });
 
+export const insertDrawEntriesPurchaseSchema = createInsertSchema(drawEntriesPurchases, {
+  entriesCount: z.number().min(1, { message: "يجب شراء فرصة واحدة على الأقل" }),
+  totalAmount: z.string().refine(val => parseFloat(val) > 0, {
+    message: "المبلغ يجب أن يكون أكبر من صفر"
+  }),
+}).omit({ 
+  id: true, 
+  createdAt: true,
+  status: true
+});
+
 export const loginSchema = z.object({
   phoneNumber: z.string().regex(/^01[0-9]{9}$/, {
     message: "يجب أن يكون رقم هاتف مصري صحيح",
@@ -239,3 +294,10 @@ export const loginSchema = z.object({
     message: "كلمة المرور يجب أن تكون 6 أرقام فقط",
   }),
 });
+
+export const adminLoginSchema = z.object({
+  phoneNumber: z.string().min(1, "رقم الهاتف مطلوب"),
+  password: z.string().min(1, "كلمة المرور مطلوبة"),
+});
+
+export const insertAdminSchema = createInsertSchema(admins).omit({ id: true, createdAt: true, lastLogin: true });

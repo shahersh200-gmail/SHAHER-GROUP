@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@300;400;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@300;400;600;700&family=Tajawal:wght@300;400;500;700&family=Scheherazade+New:wght@400;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -164,4 +164,45 @@
 
 .border-warning {
   border-color: hsl(var(--warning));
+}
+
+/* Arabic Fonts */
+.font-arabic {
+  font-family: 'Cairo', 'Tajawal', 'Amiri', sans-serif;
+}
+
+.font-arabic-title {
+  font-family: 'Noto Naskh Arabic', 'Amiri', 'Scheherazade New', serif;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.font-arabic-body {
+  font-family: 'Cairo', 'Tajawal', sans-serif;
+}
+
+.font-publishing {
+  font-family: 'Noto Naskh Arabic', 'Scheherazade New', 'Amiri', serif;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+}
+
+/* Logo Styles */
+.logo-container {
+  transition: all 0.3s ease;
+}
+
+.logo-container:hover {
+  transform: scale(1.05);
+}
+
+.logo-fallback {
+  background: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--secondary)));
+  color: white;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.5rem;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
 }

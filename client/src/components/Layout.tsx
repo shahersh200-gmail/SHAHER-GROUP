@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Link, useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -10,10 +10,13 @@ import {
   User, 
   Crown,
   Phone,
-  MessageCircle
+  MessageCircle,
+  Shield
 } from "lucide-react";
 import { FaWhatsapp, FaTelegram, FaFacebook } from "react-icons/fa";
 import NewsTickerBar from "@/components/NewsTickerBar";
+import Logo from "@/components/Logo";
+import { useAdmin } from "@/hooks/useAdmin";
 
 interface LayoutProps {
   children: React.ReactNode;
@@ -32,8 +35,36 @@ export default function Layout({
   onLoginClick,
   onClubClick 
 }: LayoutProps) {
-  const [location] = useLocation();
+  const [location, setLocation] = useLocation();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const { admin, isLoading } = useAdmin();
+
+  // Security check: Only show admin panel for specific phone number
+  const isAuthorizedAdmin = !isLoading && admin && admin.phoneNumber === "01044444444";
+  
+  // Also check if current user is admin (dual check)
+  const isUserAdmin = user && user.isAdmin && user.phoneNumber === "01044444444";
+  
+  // Show admin panel if either check passes
+  const showAdminPanel = isAuthorizedAdmin || isUserAdmin;
+
+  // إلغاء أي تحويل تلقائي لصفحات الأدمن - الدخول للوحة التحكم يتم فقط عبر زر الهيدر
+  // تم تعطيل التحويل من /admin/login تلقائياً وفقاً للمطلوب
+  // useEffect(() => {
+  //   if (showAdminPanel && window.location.pathname === "/admin/login") {
+  //     setLocation("/admin/dashboard");
+  //   }
+  // }, [showAdminPanel, setLocation]);
+  
+  // Debug logging
+  console.log('🔍 Layout Debug:', {
+    user: user ? { phoneNumber: user.phoneNumber, isAdmin: user.isAdmin } : null,
+    admin: admin ? { phoneNumber: admin.phoneNumber } : null,
+    isLoading,
+    isAuthorizedAdmin,
+    isUserAdmin,
+    showAdminPanel
+  });
 
   const navigationItems = [
     { href: "/", label: "الرئيسية", active: location === "/" },
@@ -70,22 +101,50 @@ export default function Layout({
       <header className="bg-white shadow-lg sticky top-0 z-50">
         <div className="container mx-auto px-4">
           <div className="flex items-center justify-between py-4">
-            {/* Logo and Title */}
-            <div className="flex items-center space-x-reverse space-x-4">
-              <div className="w-12 h-12 bg-primary rounded-full flex items-center justify-center">
-                <BookOpen className="text-white" size={24} />
+            {/* Logo and Company Name */}
+            <Link href="/" className="flex items-center space-x-reverse space-x-3">
+              <div className="flex items-center">
+                <img 
+                  src="/images/logos/logo.png" 
+                  alt="مؤسسة رؤية" 
+                  className="h-12 w-12 object-contain ml-3"
+                  onError={(e) => {
+                    const target = e.target as HTMLImageElement;
+                    target.style.display = 'none';
+                    const fallback = document.createElement('div');
+                    fallback.className = 'logo-fallback h-12 w-12 ml-3 flex items-center justify-center text-white font-bold rounded-lg';
+                    fallback.textContent = 'رؤية';
+                    target.parentNode?.insertBefore(fallback, target);
+                  }}
+                />
+                <div className="flex flex-col">
+                  <h1 className="text-xl font-bold text-primary font-arabic leading-tight">
+                    مؤسسة رؤية
+                  </h1>
+                  <p className="text-sm text-secondary font-arabic opacity-90 leading-tight">
+                    للطباعة والنشر
+                  </p>
+                </div>
               </div>
-              <div>
-                <h1 className="text-xl font-bold text-secondary font-arabic">
-                  روائع للنشر والتوزيع
-                </h1>
-                <p className="text-sm text-gray-600">Roeia Publishing</p>
-              </div>
-            </div>
+            </Link>
 
             {/* Desktop Navigation */}
             <nav className="hidden md:flex items-center space-x-reverse space-x-6">
               <NavLinks />
+              
+              {/* Admin Panel Button - Next to navigation tabs - Only for specific admin */}
+              {showAdminPanel && (
+                <Link href="/admin/dashboard">
+                  <Button 
+                    variant="outline" 
+                    size="sm" 
+                    className="flex items-center gap-2 text-primary border-primary hover:bg-primary hover:text-white"
+                  >
+                    <Shield size={16} />
+                    لوحة الإدارة
+                  </Button>
+                </Link>
+              )}
             </nav>
 
             {/* User Actions */}
@@ -103,6 +162,8 @@ export default function Layout({
                   </Badge>
                 )}
               </Button>
+
+
 
               {user ? (
                 <Link href="/account">
@@ -126,6 +187,19 @@ export default function Layout({
                 <SheetContent side="right" className="w-[300px] sm:w-[400px]">
                   <div className="flex flex-col space-y-4 mt-6">
                     <NavLinks mobile />
+                    
+                    {/* Admin Panel Button for Mobile - Only visible to specific admin account */}
+                    {showAdminPanel && (
+                      <Link href="/admin/dashboard" onClick={() => setMobileMenuOpen(false)}>
+                        <Button 
+                          variant="outline" 
+                          className="w-full justify-start text-primary border-primary hover:bg-primary hover:text-white"
+                        >
+                          <Shield className="ml-2" size={16} />
+                          لوحة الإدارة
+                        </Button>
+                      </Link>
+                    )}
                   </div>
                 </SheetContent>
               </Sheet>

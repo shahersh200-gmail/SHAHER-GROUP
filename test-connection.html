@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اختبار الاتصال - تطبيق الروائع</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            text-align: center;
+            max-width: 500px;
+            width: 100%;
+        }
+        h1 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+        .status {
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+            font-weight: bold;
+        }
+        .success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        .loading {
+            background: #fff3cd;
+            color: #856404;
+            border: 1px solid #ffeaa7;
+        }
+        button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 10px;
+        }
+        button:hover {
+            background: #5a6fd8;
+        }
+        .info {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+            text-align: right;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚀 اختبار اتصال تطبيق الروائع</h1>
+        
+        <div id="status" class="status loading">
+            جاري اختبار الاتصال...
+        </div>
+        
+        <div class="info">
+            <strong>معلومات الخادم:</strong><br>
+            العنوان: http://localhost:4000<br>
+            المنفذ: 4000<br>
+            قاعدة البيانات: SQLite (dev.db)
+        </div>
+        
+        <button onclick="testConnection()">إعادة اختبار الاتصال</button>
+        <button onclick="openApp()">فتح التطبيق</button>
+        
+        <div id="details" style="margin-top: 20px; text-align: right;"></div>
+    </div>
+
+    <script>
+        async function testConnection() {
+            const statusDiv = document.getElementById('status');
+            const detailsDiv = document.getElementById('details');
+            
+            statusDiv.className = 'status loading';
+            statusDiv.textContent = 'جاري اختبار الاتصال...';
+            detailsDiv.innerHTML = '';
+            
+            try {
+                const response = await fetch('http://localhost:4000/api/health', {
+                    method: 'GET',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    }
+                });
+                
+                if (response.ok) {
+                    statusDiv.className = 'status success';
+                    statusDiv.textContent = '✅ الخادم يعمل بنجاح!';
+                    detailsDiv.innerHTML = `
+                        <div class="info">
+                            <strong>تفاصيل الاستجابة:</strong><br>
+                            حالة الاستجابة: ${response.status}<br>
+                            نوع المحتوى: ${response.headers.get('content-type')}<br>
+                            الوقت: ${new Date().toLocaleString('ar-EG')}
+                        </div>
+                    `;
+                } else {
+                    throw new Error(`HTTP ${response.status}`);
+                }
+            } catch (error) {
+                // Try alternative endpoint
+                try {
+                    const response = await fetch('http://localhost:4000/', {
+                        method: 'GET'
+                    });
+                    
+                    if (response.ok) {
+                        statusDiv.className = 'status success';
+                        statusDiv.textContent = '✅ الخادم يعمل! (الصفحة الرئيسية متاحة)';
+                        detailsDiv.innerHTML = `
+                            <div class="info">
+                                <strong>ملاحظة:</strong> API endpoint غير متاح لكن الخادم يعمل<br>
+                                يمكنك الآن فتح التطبيق في المتصفح
+                            </div>
+                        `;
+                    } else {
+                        throw error;
+                    }
+                } catch (finalError) {
+                    statusDiv.className = 'status error';
+                    statusDiv.textContent = '❌ فشل في الاتصال بالخادم';
+                    detailsDiv.innerHTML = `
+                        <div class="info">
+                            <strong>تفاصيل الخطأ:</strong><br>
+                            ${finalError.message}<br><br>
+                            <strong>الحلول المقترحة:</strong><br>
+                            1. تأكد من تشغيل الخادم (npm run dev)<br>
+                            2. تحقق من أن المنفذ 4000 غير محجوب<br>
+                            3. جرب إعادة تشغيل التطبيق
+                        </div>
+                    `;
+                }
+            }
+        }
+        
+        function openApp() {
+            window.open('http://localhost:4000', '_blank');
+        }
+        
+        // Test connection on page load
+        testConnection();
+    </script>
+</body>
+</html>

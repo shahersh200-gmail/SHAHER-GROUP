@@ -1,0 +1,21 @@
+- mobile-app/
+  - App.js
+  - src/
+    - screens/
+      - HomeScreen.js
+      - BooksScreen.js
+      - CategoryScreen.js
+      - CartScreen.js
+      - ClubScreen.js
+      - AccountScreen.js
+      - AuthScreen.js
+    - components/
+      - BookCard.js
+      - CartItem.js
+      - Header.js
+    - lib/
+      - firebase.js
+      - firestore.js
+    - hooks/
+      - useFirebaseAuth.js
+      - useCart.js

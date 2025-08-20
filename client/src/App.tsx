@@ -1,10 +1,11 @@
-import { useState } from "react";
-import { Switch, Route } from "wouter";
+import { useState, useEffect } from "react";
+import { Switch, Route, useLocation } from "wouter";
 import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { useToast } from "@/hooks/use-toast";
+import { AdminProvider } from "@/hooks/useAdmin";
 
 // Pages
 import Home from "@/pages/Home";
@@ -14,18 +15,68 @@ import Prizes from "@/pages/Prizes";
 import About from "@/pages/About";
 import UserAccount from "@/pages/UserAccount";
 import NotFound from "@/pages/not-found";
+import Login from "@/pages/Login";
+
+// Admin Pages
+// import AdminLogin from "@/pages/AdminLogin";
+import AdminDashboard from "@/pages/AdminDashboard";
+import AdminUsers from "@/pages/AdminUsers";
+import AdminMemberships from "@/pages/AdminMemberships";
+import AdminOrders from "@/pages/AdminOrders";
+import AdminDrawEntries from "@/pages/AdminDrawEntries";
+import AdminBooks from "@/pages/AdminBooks";
 
 // Components
 import Layout from "@/components/Layout";
 import CartModal from "@/components/CartModal";
 import AuthModal from "@/components/AuthModal";
+import AdminProtectedRoute from "@/components/AdminProtectedRoute";
 
 // Hooks
 import { useAuth } from "@/hooks/useAuth";
 import { useCart } from "@/hooks/useCart";
 
-function Router() {
+function AdminRouter() {
+  return (
+    <Switch>
+      <Route path="/admin/dashboard">
+        <AdminProtectedRoute>
+          <AdminDashboard />
+        </AdminProtectedRoute>
+      </Route>
+      <Route path="/admin/users">
+        <AdminProtectedRoute>
+          <AdminUsers />
+        </AdminProtectedRoute>
+      </Route>
+      <Route path="/admin/memberships">
+        <AdminProtectedRoute>
+          <AdminMemberships />
+        </AdminProtectedRoute>
+      </Route>
+      <Route path="/admin/orders">
+        <AdminProtectedRoute>
+          <AdminOrders />
+        </AdminProtectedRoute>
+      </Route>
+      <Route path="/admin/draw-entries">
+        <AdminProtectedRoute>
+          <AdminDrawEntries />
+        </AdminProtectedRoute>
+      </Route>
+      <Route path="/admin/books">
+        <AdminProtectedRoute>
+          <AdminBooks />
+        </AdminProtectedRoute>
+      </Route>
+      <Route component={NotFound} />
+    </Switch>
+  );
+}
+
+function PublicRouter() {
   const { user, isLoading: authLoading } = useAuth();
+  const [location, setLocation] = useLocation();
   const {
     cartItems,
     addToCart,
@@ -40,6 +91,9 @@ function Router() {
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [isAuthOpen, setIsAuthOpen] = useState(false);
   const { toast } = useToast();
+  
+  // إلغاء تحويل الأدمن تلقائياً إلى لوحة التحكم - سيستخدم زر الهيدر للدخول يدوياً
+  // سابقاً كان هنا useEffect يقوم بتحويل الأدمن إلى /admin/dashboard، تم إزالته حسب المطلوب
 
   const handleAddToCart = (book: any) => {
     addToCart(book);
@@ -117,13 +171,14 @@ function Router() {
       onClubClick={handleClubClick}
     >
       <Switch>
-        <Route path="/" component={() => <Home onAddToCart={handleAddToCart} />} />
-        <Route path="/categories" component={() => <Categories onAddToCart={handleAddToCart} />} />
-        <Route path="/club" component={() => <KnowledgeClub user={user} />} />
-        <Route path="/prizes" component={Prizes} />
-        <Route path="/about" component={About} />
-        <Route path="/account" component={() => user ? <UserAccount user={user} /> : <NotFound />} />
-        <Route component={NotFound} />
+        <Route path="/login" component={Login} />
+        <Route path="/" component={() => user ? <Home onAddToCart={handleAddToCart} /> : <Login />} />
+        <Route path="/categories" component={() => user ? <Categories onAddToCart={handleAddToCart} /> : <Login />} />
+        <Route path="/club" component={() => user ? <KnowledgeClub user={user} /> : <Login />} />
+        <Route path="/prizes" component={() => user ? <Prizes /> : <Login />} />
+        <Route path="/about" component={() => user ? <About /> : <Login />} />
+        <Route path="/account" component={() => user ? <UserAccount user={user} /> : <Login />} />
+        <Route component={() => <Login />} />
       </Switch>
 
       {/* Cart Modal */}
@@ -146,12 +201,31 @@ function Router() {
   );
 }
 
+function MainRouter() {
+  return (
+    <Switch>
+      {/* Admin Routes - Must come first to match /admin paths */}
+      {/* Removed dedicated admin login route: admin login happens via normal Login/Auth */}
+      <Route path="/admin/:rest*">
+        <AdminRouter />
+      </Route>
+      
+      {/* Public Routes */}
+      <Route>
+        <PublicRouter />
+      </Route>
+    </Switch>
+  );
+}
+
 function App() {
   return (
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
         <Toaster />
-        <Router />
+        <AdminProvider>
+          <MainRouter />
+        </AdminProvider>
       </TooltipProvider>
     </QueryClientProvider>
   );

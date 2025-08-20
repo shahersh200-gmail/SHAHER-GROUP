@@ -1,0 +1,39 @@
+[debug] [2025-08-08T17:31:01.453Z] ----------------------------------------------------------------------
+[debug] [2025-08-08T17:31:01.456Z] Command:       C:\Program Files\nodejs\node.exe C:\Users\SHAHER\AppData\Roaming\npm\node_modules\firebase-tools\lib\bin\firebase.js deploy --only hosting
+[debug] [2025-08-08T17:31:01.457Z] CLI Version:   14.12.0
+[debug] [2025-08-08T17:31:01.457Z] Platform:      win32
+[debug] [2025-08-08T17:31:01.457Z] Node Version:  v22.17.0
+[debug] [2025-08-08T17:31:01.459Z] Time:          Fri Aug 08 2025 20:31:01 GMT+0300 (Eastern European Summer Time)
+[debug] [2025-08-08T17:31:01.459Z] ----------------------------------------------------------------------
+[debug] 
+[debug] [2025-08-08T17:31:01.464Z] >>> [apiv2][query] GET https://firebase-public.firebaseio.com/cli.json [none]
+[debug] [2025-08-08T17:31:02.349Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform"]
+[debug] [2025-08-08T17:31:02.349Z] > authorizing via signed-in user (shaher.sh200@gmail.com)
+[debug] [2025-08-08T17:31:02.349Z] [iam] checking project roeia-publishing for permissions ["firebase.projects.get","firebasehosting.sites.update"]
+[debug] [2025-08-08T17:31:02.350Z] Checked if tokens are valid: false, expires at: 1754555979481
+[debug] [2025-08-08T17:31:02.350Z] Checked if tokens are valid: false, expires at: 1754555979481
+[debug] [2025-08-08T17:31:02.351Z] > refreshing access token with scopes: []
+[debug] [2025-08-08T17:31:02.352Z] >>> [apiv2][query] POST https://www.googleapis.com/oauth2/v3/token [none]
+[debug] [2025-08-08T17:31:02.352Z] >>> [apiv2][body] POST https://www.googleapis.com/oauth2/v3/token [omitted]
+[debug] [2025-08-08T17:31:02.905Z] <<< [apiv2][status] POST https://www.googleapis.com/oauth2/v3/token 200
+[debug] [2025-08-08T17:31:02.906Z] <<< [apiv2][body] POST https://www.googleapis.com/oauth2/v3/token [omitted]
+[debug] [2025-08-08T17:31:03.030Z] >>> [apiv2][query] POST https://cloudresourcemanager.googleapis.com/v1/projects/roeia-publishing:testIamPermissions [none]
+[debug] [2025-08-08T17:31:03.030Z] >>> [apiv2][(partial)header] POST https://cloudresourcemanager.googleapis.com/v1/projects/roeia-publishing:testIamPermissions x-goog-quota-user=projects/roeia-publishing
+[debug] [2025-08-08T17:31:03.031Z] >>> [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/roeia-publishing:testIamPermissions {"permissions":["firebase.projects.get","firebasehosting.sites.update"]}
+[debug] [2025-08-08T17:31:03.119Z] <<< [apiv2][status] GET https://firebase-public.firebaseio.com/cli.json 200
+[debug] [2025-08-08T17:31:03.119Z] <<< [apiv2][body] GET https://firebase-public.firebaseio.com/cli.json {"cloudBuildErrorAfter":1594252800000,"cloudBuildWarnAfter":1590019200000,"defaultNode10After":1594252800000,"minVersion":"3.0.5","node8DeploysDisabledAfter":1613390400000,"node8RuntimeDisabledAfter":1615809600000,"node8WarnAfter":1600128000000}
+[debug] [2025-08-08T17:31:04.598Z] <<< [apiv2][status] POST https://cloudresourcemanager.googleapis.com/v1/projects/roeia-publishing:testIamPermissions 200
+[debug] [2025-08-08T17:31:04.598Z] <<< [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/roeia-publishing:testIamPermissions {"permissions":["firebase.projects.get","firebasehosting.sites.update"]}
+[debug] [2025-08-08T17:31:04.599Z] Checked if tokens are valid: true, expires at: 1754677861906
+[debug] [2025-08-08T17:31:04.599Z] Checked if tokens are valid: true, expires at: 1754677861906
+[debug] [2025-08-08T17:31:04.600Z] >>> [apiv2][query] GET https://firebase.googleapis.com/v1beta1/projects/roeia-publishing [none]
+[debug] [2025-08-08T17:31:05.265Z] <<< [apiv2][status] GET https://firebase.googleapis.com/v1beta1/projects/roeia-publishing 200
+[debug] [2025-08-08T17:31:05.265Z] <<< [apiv2][body] GET https://firebase.googleapis.com/v1beta1/projects/roeia-publishing {"projectId":"roeia-publishing","projectNumber":"712095435412","displayName":"roeia-publishing","name":"projects/roeia-publishing","resources":{"hostingSite":"roeia-publishing"},"state":"ACTIVE","etag":"1_2435ccaa-92ca-4da1-9f9c-2d09e9b7334d"}
+[info] 
+[info] === Deploying to 'roeia-publishing'...
+[info] 
+[info] i  deploying hosting 
+[debug] [2025-08-08T17:31:05.365Z] Checked if tokens are valid: true, expires at: 1754677861906
+[debug] [2025-08-08T17:31:05.365Z] Checked if tokens are valid: true, expires at: 1754677861906
+[debug] [2025-08-08T17:31:05.365Z] >>> [apiv2][query] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/roeia-publishing/versions [none]
+[debug] [2025-08-08T17:31:05.365Z] >>> [apiv2][body] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/roeia-publishing/versions {"status":"CREATED","labels":{"deployment-tool":"cli-firebase"}}

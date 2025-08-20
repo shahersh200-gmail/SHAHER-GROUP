@@ -1,0 +1,29 @@
+{
+  "name": "مؤسسة رؤية للطباعة والنشر والتوزيع",
+  "short_name": "مؤسسة رؤية",
+  "description": "مؤسسة رؤية للطباعة والنشر والتوزيع - أفضل الكتب العربية والعالمية",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#8B5CF6",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/images/logos/logo.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable any"
+    },
+    {
+      "src": "/images/logos/logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable any"
+    }
+  ],
+  "categories": ["books", "education", "shopping"],
+  "lang": "ar",
+  "dir": "rtl",
+  "scope": "/",
+  "prefer_related_applications": false
+}

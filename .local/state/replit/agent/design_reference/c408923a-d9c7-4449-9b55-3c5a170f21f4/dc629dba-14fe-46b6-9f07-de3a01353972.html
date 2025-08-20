@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>روائع للنشر والتوزيع - Roeia Publishing and Distribution</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#FF6B35',
+                        secondary: '#2C3E50',
+                        success: '#28A745',
+                        warning: '#FFC107',
+                        danger: '#DC3545'
+                    },
+                    fontFamily: {
+                        'arabic': ['Amiri', 'Cairo', 'serif']
+                    }
+                }
+            }
+        };
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { font-family: 'Cairo', sans-serif; }
+        .font-arabic { font-family: 'Amiri', serif; }
+        .news-ticker {
+            animation: scroll-right 30s linear infinite;
+        }
+        @keyframes scroll-right {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+        .modal { display: none; }
+        .modal.active { display: flex; }
+        .book-card:hover { transform: translateY(-4px); }
+        .rtl { direction: rtl; text-align: right; }
+    </style>
+</head>
+<body class="bg-gray-50 rtl font-arabic">
+
+<!-- @COMPONENT: Header [Fixed header with logo, navigation, and cart] -->
+<header class="bg-white shadow-lg sticky top-0 z-50">
+    <div class="container mx-auto px-4">
+        <div class="flex items-center justify-between py-4">
+            <!-- Logo and Title -->
+            <div class="flex items-center space-x-reverse space-x-4">
+                <div class="w-12 h-12 bg-primary rounded-full flex items-center justify-center">
+                    <i class="fas fa-book text-white text-xl"></i>
+                </div>
+                <div>
+                    <h1 class="text-xl font-bold text-secondary">روائع للنشر والتوزيع</h1>
+                    <p class="text-sm text-gray-600">Roeia Publishing</p>
+                </div>
+            </div>
+
+            <!-- Navigation -->
+            <nav class="hidden md:flex items-center space-x-reverse space-x-6">
+                <a href="#home" class="text-secondary hover:text-primary transition-colors" data-page="home">الرئيسية</a>
+                <a href="#categories" class="text-secondary hover:text-primary transition-colors" data-page="categories">التصنيفات</a>
+                <a href="#club" class="text-secondary hover:text-primary transition-colors" data-page="club">نادي المعرفة</a>
+                <a href="#prizes" class="text-secondary hover:text-primary transition-colors" data-page="prizes">السحوبات والجوائز</a>
+                <a href="#about" class="text-secondary hover:text-primary transition-colors" data-page="about">من نحن</a>
+            </nav>
+
+            <!-- Cart and User Actions -->
+            <div class="flex items-center space-x-reverse space-x-4">
+                <button id="cartBtn" class="relative p-2 text-secondary hover:text-primary transition-colors">
+                    <i class="fas fa-shopping-cart text-xl"></i>
+                    <span id="cartCount" class="absolute -top-2 -left-2 bg-primary text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">0</span>
+                </button>
+                <button id="userBtn" class="p-2 text-secondary hover:text-primary transition-colors">
+                    <i class="fas fa-user text-xl"></i>
+                </button>
+                <button id="loginBtn" class="bg-primary text-white px-4 py-2 rounded-lg hover:bg-orange-600 transition-colors">دخول</button>
+            </div>
+
+            <!-- Mobile Menu Toggle -->
+            <button id="mobileMenuBtn" class="md:hidden p-2">
+                <i class="fas fa-bars text-xl"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Navigation -->
+        <div id="mobileMenu" class="md:hidden border-t hidden">
+            <div class="py-4 space-y-2">
+                <a href="#home" class="block py-2 text-secondary hover:text-primary transition-colors" data-page="home">الرئيسية</a>
+                <a href="#categories" class="block py-2 text-secondary hover:text-primary transition-colors" data-page="categories">التصنيفات</a>
+                <a href="#club" class="block py-2 text-secondary hover:text-primary transition-colors" data-page="club">نادي المعرفة</a>
+                <a href="#prizes" class="block py-2 text-secondary hover:text-primary transition-colors" data-page="prizes">السحوبات والجوائز</a>
+                <a href="#about" class="block py-2 text-secondary hover:text-primary transition-colors" data-page="about">من نحن</a>
+            </div>
+        </div>
+    </div>
+</header>
+<!-- @END_COMPONENT: Header -->
+
+<!-- News Ticker -->
+<div class="bg-primary text-white py-2 overflow-hidden">
+    <div class="news-ticker whitespace-nowrap">
+        <span class="text-sm font-medium">🎉 السحب القادم في 15/9/2025 - الجائزة: 5000 جنيه مصري • خصم 20% لأعضاء نادي المعرفة • اشترك الآن واحصل على فرصة ربح رحلة عمرة مدفوعة التكاليف</span>
+    </div>
+</div>
+
+<!-- Main Content Container -->
+<main class="container mx-auto px-4 py-8">
+
+<!-- @COMPONENT: HomePage [Main landing page with books display] -->
+<div id="homePage" class="page-content">
+    <!-- Hero Section -->
+    <section class="bg-gradient-to-l from-primary to-orange-400 text-white rounded-xl p-8 mb-8">
+        <div class="max-w-2xl">
+            <h2 class="text-3xl font-bold mb-4">مرحباً بك في روائع للنشر والتوزيع</h2>
+            <p class="text-xl mb-6">اكتشف مجموعتنا الواسعة من الكتب في جميع المجالات واستمتع بتجربة شراء فريدة</p>
+            <button class="bg-white text-primary px-6 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors">
+                تصفح الكتب
+            </button>
+        </div>
+    </section>
+
+    <!-- Featured Books -->
+    <section class="mb-8">
+        <div class="flex items-center justify-between mb-6">
+            <h3 class="text-2xl font-bold text-secondary">الكتب المميزة</h3>
+            <a href="#categories" class="text-primary hover:underline">عرض الكل</a>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6" id="booksGrid">
+            <!-- @MAP: books.map(book => ( -->
+            <!-- Book Card 1 -->
+            <div class="book-card bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition-all duration-300" data-mock="true">
+                <!-- A book cover showing Arabic literature with golden calligraphy -->
+                <img src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&h=500" alt="كتاب الأدب العربي" class="w-full h-48 object-cover">
+                <div class="p-4">
+                    <h4 class="font-bold text-lg mb-2" data-bind="book.title">الأدب العربي المعاصر</h4>
+                    <p class="text-gray-600 mb-2" data-bind="book.author">د. أحمد محمد علي</p>
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-primary font-bold" data-bind="book.price">150 جنيه</span>
+                        <span class="text-sm text-gray-500" data-bind="book.year">2024</span>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs text-success" data-bind="book.availability">متوفر (12 نسخة)</span>
+                        <button class="bg-primary text-white px-3 py-1 rounded-lg text-sm hover:bg-orange-600 transition-colors add-to-cart" data-book-id="1">
+                            إضافة للسلة
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Book Card 2 -->
+            <div class="book-card bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition-all duration-300" data-mock="true">
+                <!-- A book cover displaying Islamic studies with mosque imagery -->
+                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&h=500" alt="كتاب الدراسات الإسلامية" class="w-full h-48 object-cover">
+                <div class="p-4">
+                    <h4 class="font-bold text-lg mb-2" data-bind="book.title">فقه العبادات</h4>
+                    <p class="text-gray-600 mb-2" data-bind="book.author">الشيخ محمد الغزالي</p>
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-primary font-bold" data-bind="book.price">120 جنيه</span>
+                        <span class="text-sm text-gray-500" data-bind="book.year">2023</span>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs text-success" data-bind="book.availability">متوفر (8 نسخة)</span>
+                        <button class="bg-primary text-white px-3 py-1 rounded-lg text-sm hover:bg-orange-600 transition-colors add-to-cart" data-book-id="2">
+                            إضافة للسلة
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Book Card 3 -->
+            <div class="book-card bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition-all duration-300" data-mock="true">
+                <!-- A book cover showing scientific research with laboratory equipment -->
+                <img src="https://images.unsplash.com/photo-1532012197267-da84d127e765?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&h=500" alt="كتاب البحث العلمي" class="w-full h-48 object-cover">
+                <div class="p-4">
+                    <h4 class="font-bold text-lg mb-2" data-bind="book.title">مناهج البحث العلمي</h4>
+                    <p class="text-gray-600 mb-2" data-bind="book.author">د. سامي عبد الرحمن</p>
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-primary font-bold" data-bind="book.price">200 جنيه</span>
+                        <span class="text-sm text-gray-500" data-bind="book.year">2024</span>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs text-warning" data-bind="book.availability">نسخة واحدة متبقية</span>
+                        <button class="bg-primary text-white px-3 py-1 rounded-lg text-sm hover:bg-orange-600 transition-colors add-to-cart" data-book-id="3">
+                            إضافة للسلة
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Book Card 4 -->
+            <div class="book-card bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition-all duration-300" data-mock="true">
+                <!-- A book cover featuring historical documents and ancient manuscripts -->
+                <img src="https://images.unsplash.com/photo-1495446815901-a7297e633e8d?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&h=500" alt="كتاب التاريخ الإسلامي" class="w-full h-48 object-cover">
+                <div class="p-4">
+                    <h4 class="font-bold text-lg mb-2" data-bind="book.title">التاريخ الإسلامي</h4>
+                    <p class="text-gray-600 mb-2" data-bind="book.author">د. عبد الرحمن السيوطي</p>
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-primary font-bold" data-bind="book.price">180 جنيه</span>
+                        <span class="text-sm text-gray-500" data-bind="book.year">2023</span>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs text-success" data-bind="book.availability">متوفر (15 نسخة)</span>
+                        <button class="bg-primary text-white px-3 py-1 rounded-lg text-sm hover:bg-orange-600 transition-colors add-to-cart" data-book-id="4">
+                            إضافة للسلة
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <!-- @END_MAP )) -->
+        </div>
+    </section>
+</div>
+<!-- @END_COMPONENT: HomePage -->
+
+<!-- @COMPONENT: CategoriesPage [Book categories listing] -->
+<div id="categoriesPage" class="page-content hidden">
+    <h2 class="text-3xl font-bold text-secondary mb-8">تصنيفات الكتب</h2>
+    
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- @MAP: categories.map(category => ( -->
+        <div class="bg-white rounded-xl shadow-md p-6 hover:shadow-lg transition-shadow" data-mock="true">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="text-xl font-bold text-secondary" data-bind="category.name">الأدب العربي</h3>
+                <span class="bg-primary text-white px-3 py-1 rounded-full text-sm" data-bind="category.count">25 كتاب</span>
+            </div>
+            <p class="text-gray-600 mb-4" data-bind="category.description">مجموعة متنوعة من كتب الأدب العربي الكلاسيكي والمعاصر</p>
+            <button class="text-primary hover:underline font-semibold">تصفح الكتب</button>
+        </div>
+
+        <div class="bg-white rounded-xl shadow-md p-6 hover:shadow-lg transition-shadow" data-mock="true">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="text-xl font-bold text-secondary">الدراسات الإسلامية</h3>
+                <span class="bg-primary text-white px-3 py-1 rounded-full text-sm">18 كتاب</span>
+            </div>
+            <p class="text-gray-600 mb-4">كتب في الفقه والعقيدة والسيرة النبوية</p>
+            <button class="text-primary hover:underline font-semibold">تصفح الكتب</button>
+        </div>
+
+        <div class="bg-white rounded-xl shadow-md p-6 hover:shadow-lg transition-shadow" data-mock="true">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="text-xl font-bold text-secondary">البحث العلمي</h3>
+                <span class="bg-primary text-white px-3 py-1 rounded-full text-sm">12 كتاب</span>
+            </div>
+            <p class="text-gray-600 mb-4">مناهج البحث والدراسات الأكاديمية</p>
+            <button class="text-primary hover:underline font-semibold">تصفح الكتب</button>
+        </div>
+
+        <div class="bg-white rounded-xl shadow-md p-6 hover:shadow-lg transition-shadow" data-mock="true">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="text-xl font-bold text-secondary">التاريخ</h3>
+                <span class="bg-primary text-white px-3 py-1 rounded-full text-sm">20 كتاب</span>
+            </div>
+            <p class="text-gray-600 mb-4">التاريخ الإسلامي والعربي والعالمي</p>
+            <button class="text-primary hover:underline font-semibold">تصفح الكتب</button>
+        </div>
+
+        <div class="bg-white rounded-xl shadow-md p-6 hover:shadow-lg transition-shadow" data-mock="true">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="text-xl font-bold text-secondary">التربية والتعليم</h3>
+                <span class="bg-primary text-white px-3 py-1 rounded-full text-sm">15 كتاب</span>
+            </div>
+            <p class="text-gray-600 mb-4">كتب في طرق التدريس والتربية</p>
+            <button class="text-primary hover:underline font-semibold">تصفح الكتب</button>
+        </div>
+
+        <div class="bg-white rounded-xl shadow-md p-6 hover:shadow-lg transition-shadow" data-mock="true">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="text-xl font-bold text-secondary">الفلسفة</h3>
+                <span class="bg-primary text-white px-3 py-1 rounded-full text-sm">8 كتاب</span>
+            </div>
+            <p class="text-gray-600 mb-4">الفلسفة العربية والإسلامية</p>
+            <button class="text-primary hover:underline font-semibold">تصفح الكتب</button>
+        </div>
+        <!-- @END_MAP )) -->
+    </div>
+</div>
+<!-- @END_COMPONENT: CategoriesPage -->
+
+<!-- @COMPONENT: KnowledgeClubPage [Club subscription and member management] -->
+<div id="clubPage" class="page-content hidden">
+    <div class="max-w-4xl mx-auto">
+        <div class="text-center mb-8">
+            <h2 class="text-3xl font-bold text-secondary mb-4">نادي المعرفة</h2>
+            <p class="text-xl text-gray-600">انضم إلى نادي المعرفة واستمتع بالمزايا الحصرية</p>
+        </div>
+
+        <!-- Club Benefits -->
+        <div class="bg-white rounded-xl shadow-md p-6 mb-8">
+            <h3 class="text-2xl font-bold text-secondary mb-6">مزايا العضوية</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="flex items-start space-x-reverse space-x-3">
+                    <i class="fas fa-gift text-primary text-xl mt-1"></i>
+                    <div>
+                        <h4 class="font-bold mb-2">خصم 20% على جميع الكتب</h4>
+                        <p class="text-gray-600">استمتع بخصم دائم على جميع مشترياتك</p>
+                    </div>
+                </div>
+                <div class="flex items-start space-x-reverse space-x-3">
+                    <i class="fas fa-trophy text-primary text-xl mt-1"></i>
+                    <div>
+                        <h4 class="font-bold mb-2">مشاركة في السحوبات الشهرية</h4>
+                        <p class="text-gray-600">فرصة للفوز بجوائز مالية ورحلة عمرة</p>
+                    </div>
+                </div>
+                <div class="flex items-start space-x-reverse space-x-3">
+                    <i class="fas fa-users text-primary text-xl mt-1"></i>
+                    <div>
+                        <h4 class="font-bold mb-2">مكافآت الإحالة</h4>
+                        <p class="text-gray-600">احصل على 100 جنيه عن كل 5 أعضاء جدد</p>
+                    </div>
+                </div>
+                <div class="flex items-start space-x-reverse space-x-3">
+                    <i class="fas fa-star text-primary text-xl mt-1"></i>
+                    <div>
+                        <h4 class="font-bold mb-2">خدمات حصرية</h4>
+                        <p class="text-gray-600">أولوية في الحصول على الإصدارات الجديدة</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Subscription Form -->
+        <div class="bg-white rounded-xl shadow-md p-6 mb-8">
+            <h3 class="text-2xl font-bold text-secondary mb-6">اشتراك نادي المعرفة</h3>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <div>
+                    <div class="mb-4">
+                        <span class="text-3xl font-bold text-primary">100 جنيه</span>
+                        <span class="text-gray-600">لمدة سنتين</span>
+                    </div>
+                    <form id="clubSubscriptionForm" class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">كود الإحالة (اختياري)</label>
+                            <input type="text" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary" placeholder="ROEIA1234" data-mock="true">
+                        </div>
+                        
+                        <div class="border-t pt-4">
+                            <h4 class="font-bold mb-3">اختر طريقة الدفع</h4>
+                            <div class="space-y-3">
+                                <label class="flex items-center space-x-reverse space-x-3 cursor-pointer">
+                                    <input type="radio" name="paymentMethod" value="vodafone" class="text-primary">
+                                    <div>
+                                        <span class="font-medium">فودافون كاش</span>
+                                        <p class="text-sm text-gray-600">حول على: 01026217597 واحتفظ بالإيصال</p>
+                                    </div>
+                                </label>
+                                <label class="flex items-center space-x-reverse space-x-3 cursor-pointer">
+                                    <input type="radio" name="paymentMethod" value="instapay" class="text-primary">
+                                    <div>
+                                        <span class="font-medium">إنستا باي</span>
+                                        <p class="text-sm text-gray-600">حول على: 01270439417 واحتفظ بالإيصال</p>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div id="receiptUpload" class="hidden border-t pt-4">
+                            <label class="block text-sm font-medium text-gray-700 mb-2">رفع إيصال الدفع</label>
+                            <div class="border-2 border-dashed border-gray-300 rounded-lg p-4 text-center">
+                                <i class="fas fa-upload text-gray-400 text-2xl mb-2"></i>
+                                <p class="text-gray-600">اضغط لرفع إيصال الدفع أو اسحبه هنا</p>
+                                <input type="file" accept="image/*" class="hidden" id="receiptFile" data-mock="true">
+                            </div>
+                        </div>
+
+                        <button type="submit" class="w-full bg-primary text-white py-3 rounded-lg font-semibold hover:bg-orange-600 transition-colors">
+                            تأكيد الاشتراك
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Additional Entries -->
+                <div class="bg-gray-50 rounded-lg p-6">
+                    <h4 class="text-xl font-bold text-secondary mb-4">زيادة فرص الفوز</h4>
+                    <p class="text-gray-600 mb-4">اشترِ مشاركات إضافية في السحب مقابل 100 جنيه لكل مشاركة</p>
+                    
+                    <div class="flex items-center space-x-reverse space-x-2 mb-4">
+                        <label class="text-sm font-medium">عدد المشاركات الإضافية:</label>
+                        <input type="number" min="1" max="10" value="1" class="w-20 px-2 py-1 border border-gray-300 rounded text-center" id="extraEntries" data-mock="true">
+                        <span class="text-sm text-gray-600">× 100 جنيه</span>
+                    </div>
+                    
+                    <div class="text-lg font-bold text-primary mb-4">
+                        المجموع: <span id="totalPrice">100</span> جنيه
+                    </div>
+                    
+                    <button id="buyExtraEntries" class="w-full bg-secondary text-white py-2 rounded-lg hover:bg-gray-700 transition-colors">
+                        شراء مشاركات إضافية
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Terms and Conditions -->
+        <div class="bg-white rounded-xl shadow-md p-6">
+            <h3 class="text-xl font-bold text-secondary mb-4">الشروط والأحكام</h3>
+            <div class="text-gray-600 space-y-2 text-sm">
+                <p>• العضوية صالحة لمدة سنتين من تاريخ التأكيد</p>
+                <p>• الخصم 20% ساري على جميع الكتب المتاحة في المتجر</p>
+                <p>• السحب الشهري يتم في منتصف كل شهر</p>
+                <p>• يحق للعضو المشاركة في جميع السحوبات خلال فترة العضوية</p>
+                <p>• مكافأة الإحالة تُستحق عند وصول المُحال إليهم لـ 5 أعضاء فعليين</p>
+                <p>• جميع المدفوعات غير قابلة للاسترداد</p>
+                <p>• يجب تأكيد الدفع خلال 24 ساعة من الإرسال</p>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- @END_COMPONENT: KnowledgeClubPage -->
+
+<!-- @COMPONENT: PrizesPage [Draws and winners display] -->
+<div id="prizesPage" class="page-content hidden">
+    <div class="max-w-6xl mx-auto">
+        <div class="text-center mb-8">
+            <h2 class="text-3xl font-bold text-secondary mb-4">السحوبات والجوائز</h2>
+            <p class="text-xl text-gray-600">تابع نتائج السحوبات والجوائز المتاحة</p>
+        </div>
+
+        <!-- Current Prizes -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+            <div class="bg-gradient-to-br from-primary to-orange-400 text-white rounded-xl p-6 text-center">
+                <i class="fas fa-money-bill-wave text-4xl mb-4"></i>
+                <h3 class="text-xl font-bold mb-2">السحب الشهري</h3>
+                <div class="text-2xl font-bold mb-2">5000 جنيه</div>
+                <p class="text-sm opacity-90">السحب القادم: 15/9/2025</p>
+            </div>
+
+            <div class="bg-gradient-to-br from-secondary to-gray-600 text-white rounded-xl p-6 text-center">
+                <i class="fas fa-kaaba text-4xl mb-4"></i>
+                <h3 class="text-xl font-bold mb-2">رحلة العمرة</h3>
+                <div class="text-lg font-bold mb-2">مدفوعة التكاليف</div>
+                <p class="text-sm opacity-90">سحب سنوي</p>
+            </div>
+
+            <div class="bg-gradient-to-br from-success to-green-600 text-white rounded-xl p-6 text-center">
+                <i class="fas fa-percentage text-4xl mb-4"></i>
+                <h3 class="text-xl font-bold mb-2">خصم دائم</h3>
+                <div class="text-2xl font-bold mb-2">20%</div>
+                <p class="text-sm opacity-90">لأعضاء النادي</p>
+            </div>
+        </div>
+
+        <!-- Previous Winners -->
+        <div class="bg-white rounded-xl shadow-md p-6">
+            <h3 class="text-2xl font-bold text-secondary mb-6">الفائزون السابقون</h3>
+            <div class="overflow-x-auto">
+                <table class="w-full text-sm">
+                    <thead>
+                        <tr class="border-b border-gray-200">
+                            <th class="text-right py-3 px-4 font-semibold">اسم الفائز</th>
+                            <th class="text-right py-3 px-4 font-semibold">رقم الهاتف</th>
+                            <th class="text-right py-3 px-4 font-semibold">كود الفائز</th>
+                            <th class="text-right py-3 px-4 font-semibold">كود المُحيل</th>
+                            <th class="text-right py-3 px-4 font-semibold">الجائزة</th>
+                            <th class="text-right py-3 px-4 font-semibold">التاريخ</th>
+                        </tr>
+                    </thead>
+                    <tbody data-mock="true">
+                        <!-- @MAP: winners.map(winner => ( -->
+                        <tr class="border-b border-gray-100">
+                            <td class="py-3 px-4" data-bind="winner.name">أحمد محمد علي</td>
+                            <td class="py-3 px-4" data-bind="winner.phone">0127***9417</td>
+                            <td class="py-3 px-4 font-mono" data-bind="winner.code">ROEIA2847</td>
+                            <td class="py-3 px-4 font-mono" data-bind="winner.referrer">ROEIA1234</td>
+                            <td class="py-3 px-4 text-primary font-semibold" data-bind="winner.prize">5000 جنيه</td>
+                            <td class="py-3 px-4 text-gray-500" data-bind="winner.date">15/8/2024</td>
+                        </tr>
+                        <tr class="border-b border-gray-100">
+                            <td class="py-3 px-4">فاطمة السيد حسن</td>
+                            <td class="py-3 px-4">0101***5678</td>
+                            <td class="py-3 px-4 font-mono">ROEIA3951</td>
+                            <td class="py-3 px-4 font-mono">-</td>
+                            <td class="py-3 px-4 text-secondary font-semibold">رحلة عمرة</td>
+                            <td class="py-3 px-4 text-gray-500">1/7/2024</td>
+                        </tr>
+                        <tr class="border-b border-gray-100">
+                            <td class="py-3 px-4">محمد عبد الرحمن</td>
+                            <td class="py-3 px-4">0100***9123</td>
+                            <td class="py-3 px-4 font-mono">ROEIA1567</td>
+                            <td class="py-3 px-4 font-mono">ROEIA2847</td>
+                            <td class="py-3 px-4 text-primary font-semibold">5000 جنيه</td>
+                            <td class="py-3 px-4 text-gray-500">15/7/2024</td>
+                        </tr>
+                        <!-- @END_MAP )) -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- @END_COMPONENT: PrizesPage -->
+
+<!-- @COMPONENT: AboutPage [Company information] -->
+<div id="aboutPage" class="page-content hidden">
+    <div class="max-w-4xl mx-auto">
+        <div class="text-center mb-8">
+            <h2 class="text-3xl font-bold text-secondary mb-4">من نحن</h2>
+            <p class="text-xl text-gray-600">تعرف على روائع للنشر والتوزيع</p>
+        </div>
+
+        <div class="bg-white rounded-xl shadow-md p-8 mb-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+                <div>
+                    <h3 class="text-2xl font-bold text-secondary mb-4">مؤسسة روائع للنشر والتوزيع</h3>
+                    <p class="text-gray-600 mb-4">
+                        نحن مؤسسة رائدة في مجال نشر وتوزيع الكتب العلمية والثقافية والتربوية. نهدف إلى نشر المعرفة وإثراء المحتوى العربي بأفضل الإصدارات في مختلف المجالات.
+                    </p>
+                    <p class="text-gray-600 mb-4">
+                        منذ تأسيسنا ونحن نعمل على توفير كتب عالية الجودة من أفضل المؤلفين والباحثين، مع التركيز على الأصالة والمعاصرة في الطرح.
+                    </p>
+                </div>
+                <div>
+                    <!-- A bookstore interior with shelves full of Arabic books -->
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=600&h=400" alt="مكتبة روائع" class="rounded-xl shadow-lg w-full">
+                </div>
+            </div>
+        </div>
+
+        <!-- Our Services -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+            <div class="bg-white rounded-xl shadow-md p-6">
+                <i class="fas fa-book text-primary text-3xl mb-4"></i>
+                <h4 class="text-xl font-bold text-secondary mb-3">النشر والتوزيع</h4>
+                <p class="text-gray-600">نوفر خدمات النشر والتوزيع للمؤلفين والباحثين مع ضمان الجودة والانتشار الواسع</p>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-md p-6">
+                <i class="fas fa-users text-primary text-3xl mb-4"></i>
+                <h4 class="text-xl font-bold text-secondary mb-3">نادي المعرفة</h4>
+                <p class="text-gray-600">برنامج عضوية مميز يوفر خصومات وجوائز وخدمات حصرية لعشاق القراءة</p>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-md p-6">
+                <i class="fas fa-shipping-fast text-primary text-3xl mb-4"></i>
+                <h4 class="text-xl font-bold text-secondary mb-3">التوصيل السريع</h4>
+                <p class="text-gray-600">شبكة توصيل موثوقة تضمن وصول كتبك بأمان وفي الوقت المحدد</p>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-md p-6">
+                <i class="fas fa-headset text-primary text-3xl mb-4"></i>
+                <h4 class="text-xl font-bold text-secondary mb-3">خدمة العملاء</h4>
+                <p class="text-gray-600">فريق دعم متخصص متاح على مدار الساعة لمساعدتك في أي استفسار</p>
+            </div>
+        </div>
+
+        <!-- Contact Information -->
+        <div class="bg-white rounded-xl shadow-md p-6">
+            <h3 class="text-2xl font-bold text-secondary mb-6">تواصل معنا</h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
+                <div class="flex flex-col items-center">
+                    <i class="fab fa-whatsapp text-green-500 text-3xl mb-3"></i>
+                    <h4 class="font-bold mb-2">واتساب</h4>
+                    <p class="text-gray-600" dir="ltr">01270439417</p>
+                </div>
+                <div class="flex flex-col items-center">
+                    <i class="fab fa-telegram text-blue-500 text-3xl mb-3"></i>
+                    <h4 class="font-bold mb-2">تليجرام</h4>
+                    <p class="text-gray-600" dir="ltr">01270439417</p>
+                </div>
+                <div class="flex flex-col items-center">
+                    <i class="fab fa-facebook text-blue-600 text-3xl mb-3"></i>
+                    <h4 class="font-bold mb-2">فيسبوك</h4>
+                    <p class="text-gray-600">roeia.est</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- @END_COMPONENT: AboutPage -->
+
+<!-- @COMPONENT: UserAccountPage [User dashboard and account management] -->
+<div id="userAccountPage" class="page-content hidden">
+    <div class="max-w-4xl mx-auto">
+        <div class="text-center mb-8">
+            <h2 class="text-3xl font-bold text-secondary mb-4">حسابي</h2>
+            <p class="text-xl text-gray-600">إدارة حسابك ومعلوماتك الشخصية</p>
+        </div>
+
+        <!-- User Info Card -->
+        <div class="bg-white rounded-xl shadow-md p-6 mb-8" data-mock="true">
+            <div class="flex items-center space-x-reverse space-x-4 mb-6">
+                <div class="w-16 h-16 bg-primary rounded-full flex items-center justify-center">
+                    <i class="fas fa-user text-white text-2xl"></i>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold text-secondary" data-bind="user.name">أحمد محمد علي السيد</h3>
+                    <p class="text-gray-600" data-bind="user.phone">01234567890</p>
+                    <p class="text-sm text-gray-500" data-bind="user.address">القاهرة، مصر الجديدة</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Account Sections -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+            <!-- My Orders -->
+            <div class="bg-white rounded-xl shadow-md p-6">
+                <div class="flex items-center justify-between mb-4">
+                    <h4 class="text-xl font-bold text-secondary">طلباتي</h4>
+                    <button id="viewOrdersBtn" class="text-primary hover:underline">عرض الكل</button>
+                </div>
+                <div class="space-y-3" data-mock="true">
+                    <!-- @MAP: orders.map(order => ( -->
+                    <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg" data-bind="order">
+                        <div>
+                            <p class="font-medium">طلب #1234</p>
+                            <p class="text-sm text-gray-600">3 كتب - 450 جنيه</p>
+                        </div>
+                        <span class="text-xs bg-warning text-white px-2 py-1 rounded">قيد المراجعة</span>
+                    </div>
+                    <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                        <div>
+                            <p class="font-medium">طلب #1233</p>
+                            <p class="text-sm text-gray-600">2 كتب - 300 جنيه</p>
+                        </div>
+                        <span class="text-xs bg-success text-white px-2 py-1 rounded">مكتمل</span>
+                    </div>
+                    <!-- @END_MAP )) -->
+                </div>
+            </div>
+
+            <!-- Club Membership -->
+            <div class="bg-white rounded-xl shadow-md p-6">
+                <h4 class="text-xl font-bold text-secondary mb-4">عضوية نادي المعرفة</h4>
+                <div class="space-y-3" data-mock="true">
+                    <!-- @STATE: clubMembership:object -->
+                    <div class="flex justify-between">
+                        <span class="text-gray-600">حالة العضوية:</span>
+                        <span class="text-success font-medium" data-bind="membership.status">نشطة</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-gray-600">تاريخ انتهاء العضوية:</span>
+                        <span data-bind="membership.expiry">15/12/2025</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-gray-600">كود العضو:</span>
+                        <span class="font-mono text-primary font-bold" data-bind="membership.code">ROEIA2847</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-gray-600">مشاركات السحب:</span>
+                        <span class="font-bold" data-bind="membership.entries">3</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Referrals Section -->
+        <div class="bg-white rounded-xl shadow-md p-6 mb-8">
+            <h4 class="text-xl font-bold text-secondary mb-4">الإحالات</h4>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                    <div class="text-center p-4 bg-gray-50 rounded-lg">
+                        <div class="text-2xl font-bold text-primary mb-1" data-bind="referrals.count">2</div>
+                        <p class="text-sm text-gray-600">عدد المُحالين</p>
+                    </div>
+                </div>
+                <div>
+                    <div class="text-center p-4 bg-gray-50 rounded-lg">
+                        <div class="text-2xl font-bold text-success mb-1" data-bind="referrals.rewards">0</div>
+                        <p class="text-sm text-gray-600">المكافآت المستحقة (جنيه)</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-4" data-mock="true">
+                <h5 class="font-medium mb-3">الأعضاء المُحالين:</h5>
+                <div class="space-y-2">
+                    <!-- @MAP: referredUsers.map(user => ( -->
+                    <div class="flex items-center justify-between p-2 bg-gray-50 rounded text-sm" data-bind="referredUser">
+                        <span>محمد أحمد</span>
+                        <span class="font-mono text-gray-600">ROEIA3851</span>
+                    </div>
+                    <div class="flex items-center justify-between p-2 bg-gray-50 rounded text-sm">
+                        <span>فاطمة علي</span>
+                        <span class="font-mono text-gray-600">ROEIA4729</span>
+                    </div>
+                    <!-- @END_MAP )) -->
+                </div>
+                <p class="text-xs text-gray-500 mt-2">تحتاج إلى 3 إحالات إضافية للحصول على مكافأة 100 جنيه</p>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- @END_COMPONENT: UserAccountPage -->
+
+</main>
+
+<!-- Knowledge Club Subscription Button (Fixed) -->
+<div class="fixed bottom-20 left-4 z-40">
+    <button id="clubSubscribeBtn" class="bg-primary text-white px-6 py-3 rounded-full shadow-lg hover:bg-orange-600 transition-all duration-300 hover:scale-105">
+        <i class="fas fa-crown mr-2"></i>
+        اشترك في نادي المعرفة
+    </button>
+</div>
+
+<!-- Social Media Icons (Fixed) -->
+<div class="fixed bottom-4 left-4 z-40 flex space-x-2">
+    <a href="https://wa.me/201270439417" target="_blank" class="bg-green-500 text-white w-12 h-12 rounded-full flex items-center justify-center hover:scale-110 transition-transform shadow-lg">
+        <i class="fab fa-whatsapp text-lg"></i>
+    </a>
+    <a href="https://t.me/201270439417" target="_blank" class="bg-blue-500 text-white w-12 h-12 rounded-full flex items-center justify-center hover:scale-110 transition-transform shadow-lg">
+        <i class="fab fa-telegram text-lg"></i>
+    </a>
+    <a href="https://www.facebook.com/roeia.est" target="_blank" class="bg-blue-600 text-white w-12 h-12 rounded-full flex items-center justify-center hover:scale-110 transition-transform shadow-lg">
+        <i class="fab fa-facebook text-lg"></i>
+    </a>
+</div>
+
+<!-- @COMPONENT: CartModal [Shopping cart overlay] -->
+<div id="cartModal" class="modal fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-xl max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+        <div class="p-6 border-b">
+            <div class="flex items-center justify-between">
+                <h3 class="text-2xl font-bold text-secondary">سلة التسوق</h3>
+                <button id="closeCartModal" class="text-gray-500 hover:text-gray-700">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+        </div>
+        
+        <div class="p-6">
+            <div id="cartItems" class="space-y-4 mb-6">
+                <!-- @MAP: cartItems.map(item => ( -->
+                <!-- Cart items will be populated here -->
+                <div class="text-center text-gray-500 py-8" id="emptyCart">
+                    <i class="fas fa-shopping-cart text-4xl mb-4"></i>
+                    <p>سلة التسوق فارغة</p>
+                </div>
+                <!-- @END_MAP )) -->
+            </div>
+            
+            <div id="cartSummary" class="hidden">
+                <div class="border-t pt-4">
+                    <div class="flex justify-between text-lg font-bold mb-4">
+                        <span>المجموع:</span>
+                        <span id="cartTotal">0 جنيه</span>
+                    </div>
+                    
+                    <!-- Payment Methods -->
+                    <div class="mb-4">
+                        <h4 class="font-bold mb-3">طريقة الدفع:</h4>
+                        <div class="space-y-2">
+                            <label class="flex items-center space-x-reverse space-x-3 cursor-pointer">
+                                <input type="radio" name="cartPayment" value="vodafone" class="text-primary">
+                                <span>فودافون كاش - 01026217597</span>
+                            </label>
+                            <label class="flex items-center space-x-reverse space-x-3 cursor-pointer">
+                                <input type="radio" name="cartPayment" value="instapay" class="text-primary">
+                                <span>إنستا باي - 01270439417</span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <button id="checkoutBtn" class="w-full bg-primary text-white py-3 rounded-lg font-semibold hover:bg-orange-600 transition-colors">
+                        إتمام الشراء
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- @END_COMPONENT: CartModal -->
+
+<!-- @COMPONENT: LoginModal [User authentication] -->
+<div id="loginModal" class="modal fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-xl max-w-md w-full">
+        <div class="p-6 border-b">
+            <div class="flex items-center justify-between">
+                <h3 class="text-2xl font-bold text-secondary">دخول / تسجيل جديد</h3>
+                <button id="closeLoginModal" class="text-gray-500 hover:text-gray-700">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+        </div>
+        
+        <div class="p-6">
+            <!-- Login/Register Tabs -->
+            <div class="flex mb-6 bg-gray-100 rounded-lg p-1">
+                <button class="flex-1 py-2 px-4 rounded-md transition-colors" id="loginTab">دخول</button>
+                <button class="flex-1 py-2 px-4 rounded-md transition-colors" id="registerTab">تسجيل جديد</button>
+            </div>
+            
+            <!-- Login Form -->
+            <form id="loginForm" class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">رقم الهاتف</label>
+                    <input type="tel" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary" placeholder="01xxxxxxxxx" data-mock="true">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">كلمة المرور (6 أرقام)</label>
+                    <input type="password" required maxlength="6" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary" placeholder="••••••" data-mock="true">
+                </div>
+                <button type="submit" class="w-full bg-primary text-white py-3 rounded-lg font-semibold hover:bg-orange-600 transition-colors">
+                    دخول
+                </button>
+            </form>
+            
+            <!-- Register Form -->
+            <form id="registerForm" class="space-y-4 hidden">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">الاسم الثلاثي</label>
+                    <input type="text" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary" placeholder="الاسم الأول الأوسط الأخير" data-mock="true">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">رقم الهاتف المصري</label>
+                    <input type="tel" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary" placeholder="01xxxxxxxxx" data-mock="true">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">كلمة المرور (6 أرقام فقط)</label>
+                    <input type="password" required maxlength="6" pattern="[0-9]{6}" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary" placeholder="••••••" data-mock="true">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">تأكيد كلمة المرور</label>
+                    <input type="password" required maxlength="6" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary" placeholder="••••••" data-mock="true">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">العنوان</label>
+                    <textarea required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary" rows="3" placeholder="العنوان التفصيلي" data-mock="true"></textarea>
+                </div>
+                <button type="submit" class="w-full bg-primary text-white py-3 rounded-lg font-semibold hover:bg-orange-600 transition-colors">
+                    تسجيل جديد
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+<!-- @END_COMPONENT: LoginModal -->
+
+<!-- @COMPONENT: SuccessModal [Success messages display] -->
+<div id="successModal" class="modal fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-xl max-w-md w-full text-center p-8">
+        <div class="w-16 h-16 bg-success rounded-full flex items-center justify-center mx-auto mb-4">
+            <i class="fas fa-check text-white text-2xl"></i>
+        </div>
+        <h3 class="text-xl font-bold text-secondary mb-4">تم بنجاح!</h3>
+        <p id="successMessage" class="text-gray-600 mb-6">العملية تمت بنجاح</p>
+        <button id="closeSuccessModal" class="bg-primary text-white px-6 py-2 rounded-lg hover:bg-orange-600 transition-colors">
+            موافق
+        </button>
+    </div>
+</div>
+<!-- @END_COMPONENT: SuccessModal -->
+
+<script>
+// TODO: Implement business logic, API calls, and state management
+(function() {
+    // Global state
+    let cartItems = [];
+    let currentUser = null;
+    let currentPage = 'home';
+    
+    // DOM Elements
+    const pages = {
+        home: document.getElementById('homePage'),
+        categories: document.getElementById('categoriesPage'),
+        club: document.getElementById('clubPage'),
+        prizes: document.getElementById('prizesPage'),
+        about: document.getElementById('aboutPage'),
+        account: document.getElementById('userAccountPage')
+    };
+    
+    const modals = {
+        cart: document.getElementById('cartModal'),
+        login: document.getElementById('loginModal'),
+        success: document.getElementById('successModal')
+    };
+    
+    // Navigation
+    function showPage(pageId) {
+        // Hide all pages
+        Object.values(pages).forEach(page => {
+            if (page) page.classList.add('hidden');
+        });
+        
+        // Show selected page
+        if (pages[pageId]) {
+            pages[pageId].classList.remove('hidden');
+            currentPage = pageId;
+        }
+    }
+    
+    // Modal functions
+    function openModal(modalId) {
+        if (modals[modalId]) {
+            modals[modalId].classList.add('active');
+        }
+    }
+    
+    function closeModal(modalId) {
+        if (modals[modalId]) {
+            modals[modalId].classList.remove('active');
+        }
+    }
+    
+    // Navigation event listeners
+    document.querySelectorAll('[data-page]').forEach(link => {
+        link.addEventListener('click', (e) => {
+            e.preventDefault();
+            const pageId = e.target.getAttribute('data-page');
+            showPage(pageId);
+        });
+    });
+    
+    // Mobile menu toggle
+    document.getElementById('mobileMenuBtn')?.addEventListener('click', () => {
+        const mobileMenu = document.getElementById('mobileMenu');
+        mobileMenu.classList.toggle('hidden');
+    });
+    
+    // Modal event listeners
+    document.getElementById('cartBtn')?.addEventListener('click', () => openModal('cart'));
+    document.getElementById('userBtn')?.addEventListener('click', () => {
+        if (currentUser) {
+            showPage('account');
+        } else {
+            openModal('login');
+        }
+    });
+    document.getElementById('loginBtn')?.addEventListener('click', () => openModal('login'));
+    document.getElementById('clubSubscribeBtn')?.addEventListener('click', () => showPage('club'));
+    
+    // Close modal buttons
+    document.getElementById('closeCartModal')?.addEventListener('click', () => closeModal('cart'));
+    document.getElementById('closeLoginModal')?.addEventListener('click', () => closeModal('login'));
+    document.getElementById('closeSuccessModal')?.addEventListener('click', () => closeModal('success'));
+    
+    // Login/Register tabs
+    const loginTab = document.getElementById('loginTab');
+    const registerTab = document.getElementById('registerTab');
+    const loginForm = document.getElementById('loginForm');
+    const registerForm = document.getElementById('registerForm');
+    
+    loginTab?.addEventListener('click', () => {
+        loginTab.classList.add('bg-white', 'text-primary');
+        registerTab.classList.remove('bg-white', 'text-primary');
+        loginForm.classList.remove('hidden');
+        registerForm.classList.add('hidden');
+    });
+    
+    registerTab?.addEventListener('click', () => {
+        registerTab.classList.add('bg-white', 'text-primary');
+        loginTab.classList.remove('bg-white', 'text-primary');
+        registerForm.classList.remove('hidden');
+        loginForm.classList.add('hidden');
+    });
+    
+    // Initialize login tab
+    if (loginTab) {
+        loginTab.classList.add('bg-white', 'text-primary');
+    }
+    
+    // Add to cart functionality
+    document.querySelectorAll('.add-to-cart').forEach(button => {
+        button.addEventListener('click', (e) => {
+            const bookId = e.target.getAttribute('data-book-id');
+            // TODO: Add item to cart
+            updateCartCount();
+            showSuccessMessage('تم إضافة الكتاب إلى السلة بنجاح');
+        });
+    });
+    
+    // Success message function
+    function showSuccessMessage(message) {
+        document.getElementById('successMessage').textContent = message;
+        openModal('success');
+        setTimeout(() => closeModal('success'), 3000);
+    }
+    
+    // Update cart count
+    function updateCartCount() {
+        const cartCount = document.getElementById('cartCount');
+        if (cartCount) {
+            cartCount.textContent = cartItems.length;
+        }
+    }
+    
+    // Form submissions
+    document.getElementById('loginForm')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        // TODO: Implement login logic
+        showSuccessMessage('تم تسجيل الدخول بنجاح');
+        closeModal('login');
+    });
+    
+    document.getElementById('registerForm')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        // TODO: Implement registration logic with Egyptian mobile validation
+        showSuccessMessage('تم التسجيل بنجاح');
+        closeModal('login');
+    });
+    
+    document.getElementById('clubSubscriptionForm')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        // TODO: Implement club subscription logic
+        showSuccessMessage('تهانينا! لقد اشتركت بنجاح في نادي المعرفة. سيتم مراجعة طلبك والتواصل معك خلال 24 ساعة.');
+    });
+    
+    // Payment method selection
+    document.querySelectorAll('input[name="paymentMethod"]').forEach(radio => {
+        radio.addEventListener('change', () => {
+            const receiptUpload = document.getElementById('receiptUpload');
+            if (receiptUpload) {
+                receiptUpload.classList.remove('hidden');
+            }
+        });
+    });
+    
+    // Extra entries calculation
+    document.getElementById('extraEntries')?.addEventListener('input', (e) => {
+        const entries = parseInt(e.target.value) || 1;
+        const totalPrice = entries * 100;
+        document.getElementById('totalPrice').textContent = totalPrice;
+    });
+    
+    // Initialize the page
+    showPage('home');
+})();
+</script>
+
+</body>
+</html>

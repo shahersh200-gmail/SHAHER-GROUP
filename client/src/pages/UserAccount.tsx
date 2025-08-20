@@ -1,10 +1,13 @@
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
-import { User, Package, Crown, Users, Calendar, Award } from "lucide-react";
+import { User, Package, Crown, Users, Calendar, Award, LogOut } from "lucide-react";
 import { formatPrice, formatDate, formatPhoneNumber } from "@/lib/utils";
+import { apiRequest } from "@/lib/queryClient";
+import { useLocation } from "wouter";
+import { useToast } from "@/hooks/use-toast";
 import type { Order, ClubMembership } from "@/lib/types";
 
 interface UserAccountProps {
@@ -12,6 +15,10 @@ interface UserAccountProps {
 }
 
 export default function UserAccount({ user }: UserAccountProps) {
+  const queryClient = useQueryClient();
+  const [, setLocation] = useLocation();
+  const { toast } = useToast();
+
   const { data: orders, isLoading: ordersLoading } = useQuery<Order[]>({
     queryKey: ["/api/orders"],
   });
@@ -24,6 +31,35 @@ export default function UserAccount({ user }: UserAccountProps) {
     queryKey: ["/api/club/membership"],
     retry: false,
   });
+
+  const logoutMutation = useMutation({
+    mutationFn: async () => {
+      await apiRequest("POST", "/api/logout");
+    },
+    onSuccess: () => {
+      // Clear all cached data
+      queryClient.clear();
+      // Redirect to home page
+      setLocation("/");
+      toast({
+        title: "تم تسجيل الخروج",
+        description: "تم تسجيل خروجك بنجاح",
+        duration: 3000,
+      });
+    },
+    onError: (error: any) => {
+      toast({
+        title: "خطأ في تسجيل الخروج",
+        description: error.message || "حدث خطأ أثناء تسجيل الخروج",
+        variant: "destructive",
+        duration: 3000,
+      });
+    },
+  });
+
+  const handleLogout = () => {
+    logoutMutation.mutate();
+  };
 
   const getOrderStatusBadge = (status: string) => {
     switch (status) {
@@ -56,16 +92,29 @@ export default function UserAccount({ user }: UserAccountProps) {
   return (
     <div className="max-w-4xl mx-auto space-y-8">
       {/* Header */}
-      <div className="text-center">
+      <div className="text-center relative">
         <div className="flex justify-center mb-4">
           <User className="text-primary" size={48} />
         </div>
         <h2 className="text-3xl font-bold text-secondary mb-4 font-arabic">
           حسابي
         </h2>
-        <p className="text-xl text-gray-600">
+        <p className="text-xl text-gray-600 mb-4">
           إدارة حسابك ومعلوماتك الشخصية
         </p>
+        
+        {/* Logout Button - Alternative placement */}
+        <div className="flex justify-center">
+          <Button
+            variant="outline"
+            onClick={handleLogout}
+            disabled={logoutMutation.isPending}
+            className="flex items-center gap-2 text-red-600 border-red-200 hover:bg-red-50 hover:border-red-300"
+          >
+            <LogOut size={18} />
+            {logoutMutation.isPending ? "جاري تسجيل الخروج..." : "تسجيل الخروج"}
+          </Button>
+        </div>
       </div>
 
       {/* User Info Card */}
@@ -174,9 +223,31 @@ export default function UserAccount({ user }: UserAccountProps) {
                   </span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-gray-600">مشاركات السحب:</span>
-                  <span className="font-bold">{membershipData.membership.drawEntries}</span>
+                  <span className="text-gray-600">مشاركات السحب الأساسية:</span>
+                  <span className="font-bold">1</span>
                 </div>
+                <div className="flex justify-between">
+                  <span className="text-gray-600">إجمالي مشاركات السحب:</span>
+                  <span className="font-bold text-primary">{membershipData.totalDrawEntries || 1}</span>
+                </div>
+                {membershipData.drawEntriesPurchases && membershipData.drawEntriesPurchases.length > 0 && (
+                  <div className="mt-4 p-3 bg-gray-50 rounded-lg">
+                    <h4 className="font-semibold mb-2">مشتريات فرص الفوز:</h4>
+                    <div className="space-y-2">
+                      {membershipData.drawEntriesPurchases.slice(0, 3).map((purchase: any, index: number) => (
+                        <div key={purchase.id} className="flex justify-between text-sm">
+                          <span>{purchase.entriesCount} فرصة - {purchase.status === 'confirmed' ? 'مؤكدة' : 'في الانتظار'}</span>
+                          <span className="text-gray-500">{formatDate(purchase.createdAt)}</span>
+                        </div>
+                      ))}
+                      {membershipData.drawEntriesPurchases.length > 3 && (
+                        <p className="text-sm text-gray-500 text-center">
+                          و {membershipData.drawEntriesPurchases.length - 3} مشتريات أخرى...
+                        </p>
+                      )}
+                    </div>
+                  </div>
+                )}
               </div>
             )}
           </CardContent>

@@ -40,7 +40,7 @@ export default function Home({ onAddToCart }: HomeProps) {
         <CardContent className="p-8">
           <div className="max-w-2xl">
             <h2 className="text-3xl font-bold mb-4 font-arabic">
-              مرحباً بك في روائع للنشر والتوزيع
+              مرحباً بكم في مؤسسة رؤية للطباعة والنشر والتوزيع
             </h2>
             <p className="text-xl mb-6">
               اكتشف مجموعتنا الواسعة من الكتب في جميع المجالات واستمتع بتجربة شراء فريدة
@@ -102,7 +102,7 @@ export default function Home({ onAddToCart }: HomeProps) {
             <div>
               <div className="text-primary text-3xl mb-2">🎁</div>
               <h4 className="font-bold mb-2">عروض حصرية</h4>
-              <p className="text-gray-600">خصومات وجوائز لأعضاء نادي المعرفة</p>
+              <p className="text-gray-600">خصومات وجوائز حصرية للعملاء</p>
             </div>
           </div>
         </CardContent>
